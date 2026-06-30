@@ -1,0 +1,212 @@
+import { Search, ArrowRight } from "lucide-react";
+
+export default function Home() {
+  return (
+    <main className="min-h-screen bg-[#0B0B0D] text-white">
+
+      {/* NAVBAR */}
+
+      <nav className="sticky top-0 z-50 border-b border-white/10 backdrop-blur-xl bg-black/30">
+        <div className="max-w-7xl mx-auto flex items-center justify-between p-5">
+
+          <h1 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+            EmiFer3D
+          </h1>
+
+          <div className="hidden md:flex gap-10 text-gray-300">
+            <a href="#">Inicio</a>
+            <a href="#">Catálogo</a>
+            <a href="#">Personalizados</a>
+            <a href="#">Contacto</a>
+          </div>
+
+        </div>
+      </nav>
+
+      {/* HERO */}
+
+      <section className="max-w-7xl mx-auto px-6 py-24">
+
+        <div className="grid lg:grid-cols-2 gap-20 items-center">
+
+          <div>
+
+            <span className="bg-cyan-500/20 text-cyan-300 px-4 py-2 rounded-full">
+              Impresión 3D Profesional
+            </span>
+
+            <h2 className="text-6xl font-black mt-6 leading-tight">
+              Transformamos
+              <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 bg-clip-text text-transparent">
+                {" "}ideas{" "}
+              </span>
+              en realidad.
+            </h2>
+
+            <p className="text-gray-400 text-xl mt-8 max-w-xl">
+              Diseños personalizados, regalos, decoración, organizadores y
+              piezas funcionales fabricadas con impresión 3D de alta calidad.
+            </p>
+
+            <div className="flex gap-5 mt-10">
+
+              <button className="bg-cyan-400 hover:bg-cyan-300 transition px-8 py-4 rounded-xl text-black font-bold">
+                Ver catálogo
+              </button>
+
+              <button className="border border-white/20 hover:border-cyan-400 px-8 py-4 rounded-xl">
+                Pedir presupuesto
+              </button>
+
+            </div>
+
+          </div>
+
+          <div>
+
+            <img
+              src="/hero.png"
+              className="rounded-3xl shadow-2xl"
+            />
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* BUSCADOR */}
+
+      <section className="max-w-7xl mx-auto px-6">
+
+        <div className="relative">
+
+          <Search className="absolute left-5 top-4 text-gray-500"/>
+
+          <input
+
+            placeholder="Buscar productos..."
+
+            className="
+            w-full
+            bg-[#18181B]
+            border
+            border-white/10
+            rounded-2xl
+            py-4
+            pl-14
+            text-lg
+            outline-none
+            focus:border-cyan-400
+            "
+
+          />
+
+        </div>
+
+      </section>
+
+      {/* PRODUCTOS */}
+
+      <section className="max-w-7xl mx-auto px-6 py-20">
+
+        <div className="flex justify-between items-center mb-8">
+
+          <h2 className="text-4xl font-bold">
+            Más vendidos
+          </h2>
+
+          <button className="flex items-center gap-2 text-cyan-400">
+            Ver todos
+            <ArrowRight size={20}/>
+          </button>
+
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          {[1,2,3,4,5,6].map((item)=>(
+            <div
+              key={item}
+              className="bg-[#18181B] rounded-3xl overflow-hidden hover:scale-105 transition"
+            >
+
+              <img
+                src="/producto.jpg"
+                className="w-full h-72 object-cover"
+              />
+
+              <div className="p-6">
+
+                <h3 className="text-2xl font-bold">
+                  Organizador Modular
+                </h3>
+
+                <p className="text-gray-400 mt-3">
+                  Impreso en PLA Premium.
+                </p>
+
+                <div className="flex justify-between items-center mt-6">
+
+                  <span className="text-cyan-400 text-2xl font-bold">
+                    $490
+                  </span>
+
+                  <button className="bg-white text-black px-5 py-2 rounded-lg font-semibold hover:bg-cyan-400 transition">
+                    Ver
+                  </button>
+
+                </div>
+
+              </div>
+
+            </div>
+          ))}
+
+        </div>
+
+      </section>
+
+      {/* CTA */}
+
+      <section className="py-24 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600">
+
+        <div className="max-w-5xl mx-auto text-center">
+
+          <h2 className="text-5xl font-black">
+            ¿Tenés un diseño en mente?
+          </h2>
+
+          <p className="text-xl mt-6">
+            Enviame tu idea y la transformamos en una impresión 3D de alta calidad.
+          </p>
+
+          <button className="mt-10 bg-black px-10 py-5 rounded-xl font-bold hover:scale-105 transition">
+            Solicitar presupuesto
+          </button>
+
+        </div>
+
+      </section>
+
+      {/* FOOTER */}
+
+      <footer className="border-t border-white/10 py-10">
+
+        <div className="max-w-7xl mx-auto flex justify-between items-center px-6">
+
+          <h3 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+            EmiFer3D
+          </h3>
+
+          <p className="text-gray-500">
+            © 2026 EmiFer3D · Impresión 3D en Uruguay
+          </p>
+
+        </div>
+
+      </footer>
+
+    </main>
+  );
+}
